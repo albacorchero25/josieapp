@@ -1,0 +1,85 @@
+/* ===================== Josie 2.0 · sistema de diseño ===================== */
+:root{
+  --font-body:"Plus Jakarta Sans","Manrope","Geist","Satoshi",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:"Plus Jakarta Sans","Manrope","Geist","Satoshi",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-logo:"Plus Jakarta Sans","Manrope",ui-sans-serif,system-ui,sans-serif;
+  /* tokens semánticos: espaciado, radios, profundidad y movimiento */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;
+  --z-header:40;--z-nav:50;--z-modal:100;--z-toast:200;
+  --ease-out:cubic-bezier(.22,.68,.32,1);--dur-1:.14s;--dur-2:.28s;--dur-3:.5s;
+  --sh-float:0 18px 44px rgba(0,0,0,.16);
+  --atm-g1:rgba(190,227,203,.5);--atm-g2:rgba(221,236,184,.45);--atm-g3:rgba(207,227,242,.4);
+  --bg-rgb:242,248,242;--bg2-rgb:230,240,232;--accent-rgb:95,158,126;--ink-rgb:26,24,34;
+  --a-hi:.8;--a-lo:.52;--a-mid:.66;--a-b:.72;
+  --j2-card:linear-gradient(155deg,rgba(255,255,255,.8),rgba(255,255,255,.52));
+  --btn-a:#2F7656;--btn-b:#245C45;
+}
+html,body{background:var(--bg2)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(70% 52% at 88% -6%,var(--atm-g1),transparent 70%),
+  radial-gradient(62% 46% at -12% 20%,var(--atm-g2),transparent 72%),
+  radial-gradient(86% 58% at 50% 112%,var(--atm-g3),transparent 70%),
+  linear-gradient(180deg,var(--bg),var(--bg2))}
+html.no-fx body::before{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+#phone{background:transparent}
+body{font-family:var(--font-body);color:var(--ink)}
+.s-title{font-weight:600;letter-spacing:-.035em}
+.lead-label{letter-spacing:.14em}
+.logo-txt{text-transform:lowercase;font-style:normal;font-weight:500;letter-spacing:-.03em}
+.logo-txt::after{content:"."}
+.j2-mark{width:30px;height:30px;flex:none;margin-right:2px}
+.sci{font-style:italic;font-weight:500}
+.mini,.field label{color:var(--muted)}
+
+/* ---- superficies ---- */
+#header{background:linear-gradient(180deg,rgba(var(--bg-rgb),.9),rgba(var(--bg-rgb),0))}
+.card{background:var(--j2-card);border:1px solid var(--line)}
+.btn-soft,.inp,.sortsel,.tagsel,.fil,.phase,.sheet-btn,.adm-item,.field .val,.pill,.jback{background:rgba(255,255,255,var(--a-mid));border:1px solid var(--line);color:var(--ink)}
+.btn-soft{color:var(--accent3)}
+.inp::placeholder{color:var(--muted)}
+.tabs{background:rgba(var(--accent-rgb),.12);border:1px solid var(--line)}
+.tab{color:var(--muted)}
+.tab.on{background:rgba(255,255,255,var(--a-hi));color:var(--accent3)}
+.chip{background:rgba(var(--accent-rgb),.16);color:var(--accent3)}
+.progress{background:rgba(var(--accent-rgb),.18)}
+.progress i{background:linear-gradient(90deg,var(--accent2),var(--btn-a))}
+.btn-primary,.fil.on,.tagsel.on,.sbtn.on{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;border-color:transparent}
+.jnode,.nav-add,.pencil{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),var(--accent2) 42%,var(--btn-a) 100%)}
+.modal{background:linear-gradient(180deg,rgba(var(--bg-rgb),.97),rgba(var(--bg2-rgb),.98));color:var(--ink)}
+#overlay,#overlay2{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+
+/* ---- navegación inferior flotante, translúcida ---- */
+.nav-pill{background:rgba(var(--bg-rgb),.52);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,var(--a-b));box-shadow:var(--sh-float)}
+html.no-fx .nav-pill,html.no-fx #overlay,html.no-fx #overlay2{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.no-fx .nav-pill{background:rgba(var(--bg-rgb),.94)}
+html.j2-nogame #streakPill{display:none}
+
+/* ---- tarjeta de planta: acciones y contenido en columnas independientes (sin solapes) ---- */
+.plant-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.plant-card .pc-actions,.plant-card .pc-check{position:static;grid-column:3;grid-row:1;justify-self:end;flex:none;display:flex;align-items:center;gap:10px}
+.plant-card .pc-check{width:26px;height:26px}
+.plant-card>.picon,.plant-card>.pic{grid-column:1;grid-row:1}
+.plant-card .pc-body,.plant-card>div:not(.pc-actions):not(.pc-check):not(.picon):not(.pic){grid-column:2;grid-row:1;min-width:0}
+.pc-name{display:block;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+.pc-meta{display:flex;flex-wrap:wrap;gap:6px}
+.pc-actions span{min-width:34px;min-height:34px;justify-content:center;align-items:center}
+
+/* ---- tablet y escritorio: aprovechar el ancho ---- */
+@media (min-width:760px){
+  #phone{max-width:1120px}
+  #screen{padding-left:32px;padding-right:32px}
+  #nav{width:min(520px,100%)}
+  #plantsList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));column-gap:16px;align-items:start}
+  #plantsList>.group-h,#plantsList>#loadMoreBtn,#plantsList>.empty{grid-column:1/-1}
+  .modal-shell{max-width:560px}
+}
+@media (min-width:1100px){
+  #screen>.grid2:has(>.tile:nth-child(4)){grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---- accesibilidad ---- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.btn,.tab,.fil,.tagsel,.icon-btn{min-height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-transparency:reduce){.nav-pill,#overlay,#overlay2{-webkit-backdrop-filter:none;backdrop-filter:none}.nav-pill{background:rgba(var(--bg-rgb),.96)}}
