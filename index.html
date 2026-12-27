@@ -294,7 +294,94 @@ input,select,textarea{font-family:var(--font-body);font-size:14.5px;color:var(--
 .selbar-act{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:rgba(120,87,196,.08);color:var(--accent3);border-radius:14px;padding:10px 2px;cursor:pointer;font-weight:700;font-size:10.5px;line-height:1.1;text-align:center}
 .selbar-act:active{transform:scale(.94)}
 body.selecting #nav{display:none}
-.sortsel{padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.78);font-size:12.5px;font-weight:700;color:var(--muted);outline:none;max-width:62%}</style>
+.sortsel{padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.78);font-size:12.5px;font-weight:700;color:var(--muted);outline:none;max-width:62%}
+/* ===================== Josie 2.0 · sistema de diseño ===================== */
+:root{
+  --font-body:"Plus Jakarta Sans","Manrope","Geist","Satoshi",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:"Plus Jakarta Sans","Manrope","Geist","Satoshi",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-logo:"Plus Jakarta Sans","Manrope",ui-sans-serif,system-ui,sans-serif;
+  /* tokens semánticos: espaciado, radios, profundidad y movimiento */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+  --r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;
+  --z-header:40;--z-nav:50;--z-modal:100;--z-toast:200;
+  --ease-out:cubic-bezier(.22,.68,.32,1);--dur-1:.14s;--dur-2:.28s;--dur-3:.5s;
+  --sh-float:0 18px 44px rgba(0,0,0,.16);
+  --atm-g1:rgba(190,227,203,.5);--atm-g2:rgba(221,236,184,.45);--atm-g3:rgba(207,227,242,.4);
+  --bg-rgb:242,248,242;--bg2-rgb:230,240,232;--accent-rgb:95,158,126;--ink-rgb:26,24,34;
+  --a-hi:.8;--a-lo:.52;--a-mid:.66;--a-b:.72;
+  --j2-card:linear-gradient(155deg,rgba(255,255,255,.8),rgba(255,255,255,.52));
+  --btn-a:#2F7656;--btn-b:#245C45;
+}
+html,body{background:var(--bg2)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(70% 52% at 88% -6%,var(--atm-g1),transparent 70%),
+  radial-gradient(62% 46% at -12% 20%,var(--atm-g2),transparent 72%),
+  radial-gradient(86% 58% at 50% 112%,var(--atm-g3),transparent 70%),
+  linear-gradient(180deg,var(--bg),var(--bg2))}
+html.no-fx body::before{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+#phone{background:transparent}
+body{font-family:var(--font-body);color:var(--ink)}
+.s-title{font-weight:600;letter-spacing:-.035em}
+.lead-label{letter-spacing:.14em}
+.logo-txt{text-transform:lowercase;font-style:normal;font-weight:500;letter-spacing:-.03em}
+.logo-txt::after{content:"."}
+.j2-mark{width:30px;height:30px;flex:none;margin-right:2px}
+.sci{font-style:italic;font-weight:500}
+.mini,.field label{color:var(--muted)}
+
+/* ---- superficies ---- */
+#header{background:linear-gradient(180deg,rgba(var(--bg-rgb),.9),rgba(var(--bg-rgb),0))}
+.card{background:var(--j2-card);border:1px solid var(--line)}
+.btn-soft,.inp,.sortsel,.tagsel,.fil,.phase,.sheet-btn,.adm-item,.field .val,.pill,.jback{background:rgba(255,255,255,var(--a-mid));border:1px solid var(--line);color:var(--ink)}
+.btn-soft{color:var(--accent3)}
+.inp::placeholder{color:var(--muted)}
+.tabs{background:rgba(var(--accent-rgb),.12);border:1px solid var(--line)}
+.tab{color:var(--muted)}
+.tab.on{background:rgba(255,255,255,var(--a-hi));color:var(--accent3)}
+.chip{background:rgba(var(--accent-rgb),.16);color:var(--accent3)}
+.progress{background:rgba(var(--accent-rgb),.18)}
+.progress i{background:linear-gradient(90deg,var(--accent2),var(--btn-a))}
+.btn-primary,.fil.on,.tagsel.on,.sbtn.on{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;border-color:transparent}
+.jnode,.nav-add,.pencil{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),var(--accent2) 42%,var(--btn-a) 100%)}
+.modal{background:linear-gradient(180deg,rgba(var(--bg-rgb),.97),rgba(var(--bg2-rgb),.98));color:var(--ink)}
+#overlay,#overlay2{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+
+/* ---- navegación inferior flotante, translúcida ---- */
+.nav-pill{background:rgba(var(--bg-rgb),.52);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,var(--a-b));box-shadow:var(--sh-float)}
+html.no-fx .nav-pill,html.no-fx #overlay,html.no-fx #overlay2{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.no-fx .nav-pill{background:rgba(var(--bg-rgb),.94)}
+html.j2-nogame #streakPill{display:none}
+
+/* ---- tarjeta de planta: acciones y contenido en columnas independientes (sin solapes) ---- */
+.plant-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.plant-card .pc-actions,.plant-card .pc-check{position:static;grid-column:3;grid-row:1;justify-self:end;flex:none;display:flex;align-items:center;gap:10px}
+.plant-card .pc-check{width:26px;height:26px}
+.plant-card>.picon,.plant-card>.pic{grid-column:1;grid-row:1}
+.plant-card .pc-body,.plant-card>div:not(.pc-actions):not(.pc-check):not(.picon):not(.pic){grid-column:2;grid-row:1;min-width:0}
+.pc-name{display:block;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+.pc-meta{display:flex;flex-wrap:wrap;gap:6px}
+.pc-actions span{min-width:34px;min-height:34px;justify-content:center;align-items:center}
+
+/* ---- tablet y escritorio: aprovechar el ancho ---- */
+@media (min-width:760px){
+  #phone{max-width:1120px}
+  #screen{padding-left:32px;padding-right:32px}
+  #nav{width:min(520px,100%)}
+  #plantsList{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));column-gap:16px;align-items:start}
+  #plantsList>.group-h,#plantsList>#loadMoreBtn,#plantsList>.empty{grid-column:1/-1}
+  .modal-shell{max-width:560px}
+}
+@media (min-width:1100px){
+  #screen>.grid2:has(>.tile:nth-child(4)){grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---- accesibilidad ---- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.btn,.tab,.fil,.tagsel,.icon-btn{min-height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-transparency:reduce){.nav-pill,#overlay,#overlay2{-webkit-backdrop-filter:none;backdrop-filter:none}.nav-pill{background:rgba(var(--bg-rgb),.96)}}
+
+</style>
 </head>
 <body>
 <div id="phone">
@@ -5472,6 +5559,209 @@ function admCombos() {
     show(gardens.length > 1 ? 'jardines' : 'inicio');
     initLang();
   })();
+</script>
+<script id="josie2-atmosphere">
+/* ===== Josie 2.0 · motor de atmósfera dinámica ===== */
+(function () {
+  const STOPS = [
+    { n: 'madrugada', l: 'Madrugada', h: 3, dark: 1, bg: '#0B1220', bg2: '#0F1B22', g1: '#1F4A52', g2: '#3B2A5E', g3: '#0E2A3A', accent: '#8FB8A8', accent2: '#A99BE0', accent3: '#CFE6DC', btnA: '#3E7F73', btnB: '#2D5F6B' },
+    { n: 'amanecer', l: 'Amanecer', h: 6.5, dark: 0, bg: '#F8EEE4', bg2: '#F3DFD8', g1: '#F5B99C', g2: '#EBB9C3', g3: '#C6DBBE', accent: '#C98A7A', accent2: '#E8B9A8', accent3: '#8F5A4E', btnA: '#AA5C50', btnB: '#85443F' },
+    { n: 'manana', l: 'Mañana', h: 10, dark: 0, bg: '#F2F8F2', bg2: '#E6F0E8', g1: '#BFE3CB', g2: '#DDECB8', g3: '#CFE3F2', accent: '#5F9E7E', accent2: '#9ACBB0', accent3: '#3C7A5C', btnA: '#2F7656', btnB: '#245C45' },
+    { n: 'mediodia', l: 'Mediodía', h: 13.5, dark: 0, bg: '#FCF6E0', bg2: '#F7ECC6', g1: '#F8D977', g2: '#CFE9A6', g3: '#FFF0B8', accent: '#7DA24A', accent2: '#B5D277', accent3: '#566F2B', btnA: '#55801F', btnB: '#43651A' },
+    { n: 'atardecer', l: 'Atardecer', h: 19, dark: 1, bg: '#3A1A14', bg2: '#5A2416', g1: '#E2693A', g2: '#D9805F', g3: '#F0B25A', accent: '#F08A5B', accent2: '#F6B38E', accent3: '#FFD2B0', btnA: '#B5481F', btnB: '#8E3A1F' },
+    { n: 'noche', l: 'Noche', h: 22.5, dark: 1, bg: '#0A1018', bg2: '#0E1A22', g1: '#0F6B5C', g2: '#14327A', g3: '#4A2A8A', accent: '#4FC3A1', accent2: '#8C7BE8', accent3: '#BFE9DC', btnA: '#187A64', btnB: '#2E4FA0' }
+  ];
+  const COLOR_KEYS = ['bg', 'bg2', 'g1', 'g2', 'g3', 'accent', 'accent2', 'accent3', 'btnA', 'btnB'];
+
+  const hex2 = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const rgb = a => a.map(v => Math.max(0, Math.min(255, Math.round(v)))).join(',');
+  const lum = a => {
+    const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) };
+    return 0.2126 * f(a[0]) + 0.7152 * f(a[1]) + 0.0722 * f(a[2])
+  };
+  const contrast = (a, b) => {
+    const x = lum(a), y = lum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+  };
+  const over = (base, top, al) => mix(base, top, al);
+  const ease = t => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  /* Si el color no alcanza el contraste mínimo sobre la superficie, se acerca al color de texto
+     hasta lograrlo: así la legibilidad está garantizada a cualquier hora. */
+  function ensure(c, surf, ink, min) {
+    let t = 0, x = c;
+    while (contrast(x, surf) < min && t < 1) { t += 0.08; x = mix(c, ink, Math.min(t, 1)) }
+    return x
+  }
+
+  function stopsAt(h) {
+    h = ((h % 24) + 24) % 24;
+    const n = STOPS.length;
+    let i = n - 1;
+    for (let k = 0; k < n; k++) if (h >= STOPS[k].h) i = k;
+    const a = STOPS[i], b = STOPS[(i + 1) % n];
+    const ha = a.h, hb = b.h + (b.h <= a.h ? 24 : 0), hh = h + (h < a.h ? 24 : 0);
+    return { a, b, t: ease(Math.max(0, Math.min(1, (hh - ha) / (hb - ha)))) }
+  }
+
+  function compute(h) {
+    const { a, b, t } = stopsAt(h);
+    const c = {};
+    COLOR_KEYS.forEach(k => { c[k] = mix(hex2(a[k]), hex2(b[k]), t) });
+    /* El cambio claro↔oscuro es más rápido que el resto del color, para no quedarse en tonos medios */
+    const d = a.dark === b.dark ? a.dark : lerp(a.dark, b.dark, ease(Math.max(0, Math.min(1, (t - 0.3) / 0.4))));
+    const aHi = lerp(0.8, 0.12, d), aLo = lerp(0.52, 0.05, d), aMid = lerp(0.66, 0.07, d), aB = lerp(0.72, 0.16, d);
+    const bgMid = mix(c.bg, c.bg2, 0.5);
+    const surf = over(bgMid, [255, 255, 255], aMid);
+    const dark = [26, 24, 34], light = [243, 240, 245];
+    const ink = contrast(dark, surf) >= contrast(light, surf) ? dark : light;
+    const accent3 = ensure(c.accent3, surf, ink, 4.6);
+    const muted = ensure(mix(ink, surf, 0.34), surf, ink, 4.6);
+    const btnA = ensure(c.btnA, [255, 255, 255], [0, 0, 0], 4.6), btnB = ensure(c.btnB, [255, 255, 255], [0, 0, 0], 4.6);
+    const lineBase = d > 0.5 ? [255, 255, 255] : mix(hex2('#3C3250'), ink, 0.2);
+    const al = (x, y) => lerp(x, y, d);
+    return {
+      d, surf, ink, muted, accent3, btnA, btnB, c,
+      vars: {
+        '--bg': '#' + c.bg.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''),
+        '--bg2': '#' + c.bg2.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''),
+        '--bg-rgb': rgb(c.bg), '--bg2-rgb': rgb(c.bg2),
+        '--atm-g1': 'rgba(' + rgb(c.g1) + ',' + al(0.55, 0.42).toFixed(2) + ')',
+        '--atm-g2': 'rgba(' + rgb(c.g2) + ',' + al(0.5, 0.38).toFixed(2) + ')',
+        '--atm-g3': 'rgba(' + rgb(c.g3) + ',' + al(0.45, 0.4).toFixed(2) + ')',
+        '--atm-dark': d.toFixed(2),
+        '--accent': 'rgb(' + rgb(c.accent) + ')', '--accent2': 'rgb(' + rgb(c.accent2) + ')', '--accent3': 'rgb(' + rgb(accent3) + ')',
+        '--accent-rgb': rgb(c.accent),
+        '--ink': 'rgb(' + rgb(ink) + ')', '--ink-rgb': rgb(ink), '--muted': 'rgb(' + rgb(muted) + ')',
+        '--soft': 'rgba(' + rgb(c.accent2) + ',' + al(0.55, 0.3).toFixed(2) + ')',
+        '--line': 'rgba(' + rgb(lineBase) + ',' + al(0.14, 0.14).toFixed(2) + ')',
+        '--a-hi': aHi.toFixed(2), '--a-lo': aLo.toFixed(2), '--a-mid': aMid.toFixed(2), '--a-b': aB.toFixed(2),
+        '--j2-card': 'linear-gradient(155deg,rgba(255,255,255,' + aHi.toFixed(2) + '),rgba(255,255,255,' + aLo.toFixed(2) + '))',
+        '--btn-a': 'rgb(' + rgb(btnA) + ')', '--btn-b': 'rgb(' + rgb(btnB) + ')'
+      }
+    }
+  }
+
+  const API = { STOPS, compute, contrast, hex2 };
+  if (typeof window !== 'undefined') window.JAtm = API;
+  if (typeof document === 'undefined') return;
+
+  /* ---------- aplicación al documento ---------- */
+  const USER_KEYS = { '--accent': 'accent', '--accent2': 'accent2', '--accent3': 'accent3', '--ink': 'ink', '--bg': 'bg' };
+  let preview = null, previewTimer = null;
+
+  function cfg() {
+    const t = (typeof state !== 'undefined' && state && state.theme) || {};
+    const a = t.atm || {};
+    return { mode: a.mode || 'auto', preset: a.preset || 'manana', fx: a.fx !== false, game: a.game === true, user: t.colors || {}, logo: t.logo }
+  }
+
+  function hourNow() { const d = new Date(); return d.getHours() + d.getMinutes() / 60 }
+
+  function currentHour(c) {
+    if (preview) return preview;
+    const find = n => (STOPS.find(s => s.n === n) || STOPS[2]).h;
+    if (c.mode === 'claro') return find('manana');
+    if (c.mode === 'oscuro') return find('noche');
+    if (c.mode === 'manual') return find(c.preset);
+    return hourNow()
+  }
+
+  function apply() {
+    const c = cfg(), r = compute(currentHour(c)), root = document.documentElement;
+    Object.keys(r.vars).forEach(k => {
+      if (USER_KEYS[k] && c.user[USER_KEYS[k]]) return; /* respeta los colores personalizados del panel secreto */
+      root.style.setProperty(k, r.vars[k])
+    });
+    root.style.colorScheme = r.d > 0.5 ? 'dark' : 'light';
+    root.classList.toggle('no-fx', !c.fx);
+    root.classList.toggle('j2-nogame', !c.game);
+    root.dataset.atm = stopsAt(currentHour(c)).a.n;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', r.vars['--bg']);
+    const mark = document.querySelector('.j2-mark');
+    if (mark) mark.style.display = c.logo ? 'none' : ''
+  }
+
+  function save_() { try { if (typeof save === 'function') save() } catch (e) {} }
+  function setAtm(patch) {
+    if (typeof state === 'undefined' || !state) return;
+    state.theme = state.theme || {};
+    state.theme.atm = Object.assign({ mode: 'auto', preset: 'manana', fx: true, game: false }, state.theme.atm || {}, patch);
+    preview = null;
+    save_();
+    apply();
+    if (typeof current !== 'undefined' && current === 'perfil' && typeof scrPerfil === 'function') scrPerfil()
+  }
+
+  API.setMode = m => setAtm({ mode: m });
+  API.setPreset = n => {
+    const c = cfg();
+    if (c.mode === 'manual') return setAtm({ preset: n });
+    /* fuera de Manual, tocar una atmósfera solo la previsualiza unos segundos */
+    preview = (STOPS.find(s => s.n === n) || STOPS[2]).h;
+    apply();
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => { preview = null; apply() }, 5000)
+  };
+  API.toggleFx = () => setAtm({ fx: !cfg().fx });
+  API.toggleGame = () => setAtm({ game: !cfg().game });
+  API.apply = apply;
+
+  function card() {
+    const c = cfg();
+    const seg = [['auto', 'Automática'], ['manual', 'Manual'], ['claro', 'Clara'], ['oscuro', 'Oscura']];
+    const cur = stopsAt(currentHour(c)).a;
+    return `<div class="group-h line">Apariencia</div><div class="card">
+      <div class="tabs" style="margin:0 0 10px">${seg.map(s => `<div class="tab ${c.mode===s[0]?'on':''}" onclick="JAtm.setMode('${s[0]}')">${s[1]}</div>`).join('')}</div>
+      <div class="mini" style="margin-bottom:10px">${c.mode==='auto'?'La atmósfera cambia con la hora de tu dispositivo.':c.mode==='manual'?'Elige la atmósfera fija que prefieras.':'Atmósfera fija; vuelve a Automática para que siga la hora.'} Ahora: <b>${cur.l}</b>.</div>
+      <div class="filters" style="flex-wrap:wrap;overflow:visible">${STOPS.map(s => `<div class="fil ${(c.mode==='manual'&&c.preset===s.n)?'on':''}" onclick="JAtm.setPreset('${s.n}')"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:linear-gradient(135deg,${s.g1},${s.g3})"></span>${s.l}</div>`).join('')}</div>
+      <div class="mini" style="margin:2px 0 12px">${c.mode==='manual'?'':'Toca una atmósfera para previsualizarla unos segundos.'}</div>
+      <div class="togrow"><div><div style="font-weight:700">Efectos visuales avanzados</div><div class="mini">Desenfoques y fondos con profundidad. Desactívalos para ahorrar batería.</div></div><div class="toggle ${c.fx?'on':''}" onclick="JAtm.toggleFx()"></div></div>
+      <div class="togrow"><div><div style="font-weight:700">Mostrar racha en la cabecera</div><div class="mini">Tus puntos, rachas e insignias se conservan; esto solo la oculta o muestra.</div></div><div class="toggle ${c.game?'on':''}" onclick="JAtm.toggleGame()"></div></div>
+    </div>`
+  }
+
+  /* ---------- integración con la app existente ---------- */
+  if (typeof applyTheme === 'function') {
+    const _at = applyTheme;
+    window.applyTheme = applyTheme = function () { _at.apply(this, arguments); apply() }
+  }
+  if (typeof scrPerfil === 'function') {
+    const _sp = scrPerfil;
+    window.scrPerfil = scrPerfil = function () {
+      _sp.apply(this, arguments);
+      const el = document.querySelector('#screen');
+      if (el && typeof el.innerHTML === 'string' && el.innerHTML.indexOf('Apariencia') < 0) {
+        const i = el.innerHTML.indexOf('<div class="group-h line">');
+        if (i > -1) el.innerHTML = el.innerHTML.slice(0, i) + card() + el.innerHTML.slice(i)
+      }
+    }
+  }
+
+  /* ---------- símbolo de marca y favicon ---------- */
+  const P = 'M50 53C35 45 33 21 50 11C67 21 65 45 50 53Z';
+  const petals = fills => [0, 1, 2, 3, 4].map(k => `<path d="${P}" transform="rotate(${k * 72} 50 50)" fill="${fills[k]}"/>`).join('');
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="josie-mark" viewBox="0 0 100 100">${petals(Array(5).fill('currentColor'))}</symbol>
+    <symbol id="josie-mark-color" viewBox="0 0 100 100">${petals(['#F8D5B8', '#F3B9A9', '#EBA9B8', '#B7D3B0', '#CFE0B4'])}</symbol></defs></svg>`;
+  function boot() {
+    if (!document.getElementById('josie-mark')) document.body.insertAdjacentHTML('afterbegin', defs);
+    const tap = document.getElementById('logoTap');
+    if (tap && !tap.querySelector('.j2-mark')) tap.insertAdjacentHTML('afterbegin', '<svg class="j2-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#josie-mark-color"/></svg>');
+    const link = document.querySelector('link[rel="icon"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon' }));
+    const fav = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#14181F"/><g transform="translate(14 14) scale(.72)">${petals(['#F8D5B8', '#F3B9A9', '#EBA9B8', '#B7D3B0', '#CFE0B4'])}</g></svg>`;
+    link.type = 'image/svg+xml';
+    link.href = 'data:image/svg+xml,' + encodeURIComponent(fav);
+    apply();
+    setInterval(() => { if (document.visibilityState === 'visible' && cfg().mode === 'auto') apply() }, 300000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') apply() })
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot()
+})();
+
 </script>
 </body>
 </html>
